@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Claude Code local config
+.claude/
+
+# Generated ICS files (test outputs)
+*.ics
+
+# Screenshots / images used for design reference
+Screenshot *.png
+image.png
+
+# Logs
+*.log
+npm-debug.log*

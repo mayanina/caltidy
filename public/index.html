@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CalTidy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&family=Lora:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">cal<em>tidy</em></div>
+      <div class="nav-badge">Made by a mom, for parents</div>
+    </div>
+  </nav>
+
+  <div class="app">
+
+    <header>
+      <p class="eyebrow">For busy families</p>
+      <h1>Your kid's schedule,<br><em>finally</em> on your calendar.</h1>
+      <p class="subtitle">Upload a file, picture, or paste text — we'll pull out every event and build a calendar file you can import anywhere (Google, Apple, etc).</p>
+      <p class="byline"><span class="avatar">M</span>Built by <strong>Maya, a twin mom —</strong> for every overwhelmed parent.</p>
+    </header>
+
+    <div class="tags-row">
+      <span class="tag">⚽ Soccer practices</span>
+      <span class="tag">📚 School calendars</span>
+      <span class="tag">☀️ Summer camps</span>
+    </div>
+
+    <section id="input-section">
+      <div class="upload-section">
+        <p class="section-label">UPLOAD A FILE</p>
+        <div id="drop-zone">
+          <div class="drop-zone-inner">
+            <div class="drop-icon-box">⬆</div>
+            <p class="drop-title">Drop it here</p>
+            <p class="drop-sub">PDF, screenshot — or a photo of a paper flyer works too</p>
+            <span class="drop-callout">📸 Yes, a photo of a paper flyer works!</span>
+            <button id="file-btn" type="button">Choose file</button>
+            <input type="file" id="file-input" accept="image/*,.pdf" hidden>
+          </div>
+        </div>
+        <div id="file-preview" class="file-preview hidden"></div>
+      </div>
+
+      <div class="or-divider"><span>or</span></div>
+
+      <div class="paste-section">
+        <p class="section-label">PASTE TEXT</p>
+        <textarea id="text-input" placeholder="Paste text from an email or type it out…"></textarea>
+      </div>
+
+    </section>
+
+    <div class="cta-block">
+      <div class="cta-text">
+        <p class="cta-heading">Ready to build your calendar?</p>
+        <p class="cta-sub">We'll find every date and turn it into a calendar event.</p>
+        <div class="reassurance-pills">
+          <span class="reassurance-pill"><span class="check">✓</span> No account needed</span>
+          <span class="reassurance-pill"><span class="check">✓</span> Completely free</span>
+          <span class="reassurance-pill"><span class="check">✓</span> Works with Google &amp; Apple</span>
+        </div>
+      </div>
+      <button id="extract-btn" class="btn-primary">Build My Calendar →</button>
+    </div>
+    <p class="output-note">You'll get a .ics file — import into Google Calendar, Apple Calendar, or Outlook in one click.</p>
+
+    <div class="testimonials-strip">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"Saved me 20 minutes every Sunday. I cried a little."</p>
+        <p class="testimonial-author">Priya, soccer mom of 3</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"I just photographed the paper schedule from the coach. Done."</p>
+        <p class="testimonial-author">Tom, dance dad</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"Finally I stop missing games. My kids are very relieved."</p>
+        <p class="testimonial-author">Jen, twin mom</p>
+      </div>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Extracting…</p>
+    </div>
+
+<section id="results-section" class="hidden">
+      <div class="results-header">
+        <h2>Extracted Events</h2>
+        <span id="event-count" class="count-pill"></span>
+        <button id="clear-btn" class="btn-clear">Start Over</button>
+      </div>
+
+      <div class="ai-edit-panel">
+        <p class="section-label accent">EDIT WITH AI</p>
+        <div class="ai-edit-row">
+          <textarea id="ai-instruction" placeholder="e.g. Add Ardsley High School as the location for all soccer events…"></textarea>
+          <button id="ai-apply" class="btn-ai">Apply</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="edit-hint-banner">
+          <span>✎ Click into any cell to edit directly</span>
+        </div>
+        <div class="table-wrapper">
+          <table id="events-table">
+            <thead>
+              <tr>
+                <th><input type="checkbox" id="select-all" checked title="Select all"></th>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Time</th>
+                <th>Location</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="events-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span id="selected-count" class="footer-count"></span>
+          <button id="confirm-btn" class="btn-download">Confirm &amp; Download ICS (0)</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Follow the process outlined at the end of ITERATIONS.md, to move forward on the project within that file
